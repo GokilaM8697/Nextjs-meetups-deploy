@@ -31,8 +31,12 @@ export async function getStaticPaths() {
   //   params: { meetupId: meetup._id.toString() },
   // }));
   client.close();
+  //fallback true or blocking means we are telling not to display 404 since there maybe more valid pages
+  // if true it will show empty page until receives data
+  //if blocking it will not show anything only loads after receives data
+  // if false -- it will show 404 not found error page if any othe page(/meetId) other than the id mentioned below is accessed
   return {
-    fallback: false,
+    fallback: "blocking",
     paths: result.map((meetup) => ({
       params: { meetupId: meetup._id.toString() },
     })),
